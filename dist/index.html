@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Anubhav Kumar Thakur’s portfolio: applied AI, language systems and full-stack engineering.">
+<meta name="theme-color" content="#101012"><title>Anubhav Thakur · Applied AI & Full-stack</title>
+<link rel="icon" href="at-signature.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="shell nav"><a class="brand" href="#top" aria-label="Anubhav Thakur, home"><img class="monogram" src="at-signature.svg" width="42" height="42" alt=""><span>Anubhav Thakur</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><!-- optional-resume-nav --><a class="nav-contact" href="#contact">Contact</a></nav></div></header>
+<main id="main">
+<section class="shell hero" aria-labelledby="intro-title">
+<div class="intro">
+<p class="kicker"><span class="status"></span> APPLIED AI &amp; FULL-STACK</p>
+<h1 id="intro-title">Anubhav<br><em>Thakur.</em></h1>
+<div class="hero-stream" data-hero-stream>
+  <span class="sr">Multimodal AI, retrieval systems, and full-stack apps.</span>
+  <span class="hero-stream-line" aria-hidden="true"><span data-stream-text>I build multimodal AI.</span><span class="hero-stream-caret"></span></span>
+  <button class="hero-stream-control" type="button" aria-label="Pause typing animation" title="Pause typing animation" hidden>
+    <svg class="stream-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg>
+    <svg class="stream-play" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 9 6-9 6z"/></svg>
+  </button>
+</div>
+<p class="intro-copy"><span class="intro-stream-measure">I build systems that make AI useful, from models that read images and text to web apps that put them to work.</span><span class="intro-stream-line" aria-hidden="true"><span data-stream-intro></span><span class="intro-stream-caret"></span></span></p>
+<div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href="https://github.com/thakuranubhav">GitHub</a></div>
+</div>
+<div class="instrument" aria-hidden="true">
+<div class="ins-head"><span>LATENT SPACE</span><span><i></i> SIGNAL</span></div>
+<canvas id="orbit" width="640" height="550"></canvas>
+<div class="ins-foot"><span>VISION</span><span>LANGUAGE</span><span>SYSTEMS</span></div>
+</div>
+<div class="hero-foot"><span>Computer Science · IIIT Manipur ’27</span><span>Selected projects &amp; research</span></div>
+</section>
+<section class="section shell" id="work" aria-labelledby="work-title">
+<div class="section-heading reveal"><div><p class="kicker">PORTFOLIO</p><h2 id="work-title">Selected work</h2></div><p>From model experiments to interfaces people can use.</p></div>
+<div class="filters" role="group" aria-label="Filter projects" hidden>
+<button type="button" data-filter="all" aria-pressed="true">All work</button>
+<button type="button" data-filter="ai" aria-pressed="false">Applied AI</button>
+<button type="button" data-filter="full" aria-pressed="false">Full-stack</button>
+<button type="button" data-filter="research" aria-pressed="false">Research</button>
+</div><p id="filter-status" class="sr" aria-live="polite"></p>
+<div class="work-grid">
+<article class="project feature reveal" data-group="ai" id="truthlens">
+<div class="project-copy"><p class="kicker label">FEATURED · MULTIMODAL ML</p><h3>TruthLens</h3><p>Classifies news by looking at the headline and image together. It pairs CLIP embeddings with a PyTorch classifier and uses Grad-CAM and LIME to show what influenced predictions.</p>
+<dl class="metrics"><div><dt>92%</dt><dd>Hold-out accuracy</dd></div><div><dt>~30×</dt><dd>Faster training workflow*</dd></div></dl>
+<p class="note">*Compared with row-wise feature extraction and training in the original workflow.</p>
+<ul class="tags"><li>CLIP ViT-B/32</li><li>PyTorch</li><li>Streamlit</li></ul><div class="project-actions"><a href="https://github.com/thakuranubhav/TruthLens-Multimodal-Fake-News-Detection">Source code</a><a href="https://huggingface.co/anubhav867/truthlens-fake-news-model">Model weights</a></div></div>
+<div class="visual fusion" aria-hidden="true"><div class="viz-label">MODEL PIPELINE <span>ILLUSTRATION</span></div><svg viewBox="0 0 460 240"><defs><linearGradient id="fusion-grad"><stop stop-color="#c1adff"/><stop offset="1" stop-color="#d8fa8a"/></linearGradient></defs><path class="wire" d="M113 64H166C202 64 188 120 225 120H352M113 176H166C202 176 188 120 225 120" stroke="url(#fusion-grad)" fill="none" stroke-width="1.8"/><rect x="20" y="30" width="94" height="68" rx="10"/><rect x="20" y="142" width="94" height="68" rx="10"/><rect x="204" y="86" width="88" height="68" rx="10"/><rect x="349" y="86" width="92" height="68" rx="10"/><path d="M42 52h49M42 62h39M42 72h45M43 185l15-17 12 12 9-9 13 14z" fill="none" stroke="#b9a4ff" stroke-width="2"/><circle cx="78" cy="161" r="4" fill="#c6aaf7"/><text x="248" y="125" text-anchor="middle">CLIP</text><text x="395" y="125" text-anchor="middle">CLASSIFY</text><text class="sub" x="67" y="229" text-anchor="middle">TEXT + IMAGE</text></svg></div>
+</article>
+<article class="project reveal" data-group="ai full"><div class="visual mini agents" aria-hidden="true"><span class="viz-label">AGENT ROUTING</span><svg viewBox="0 0 360 126"><path d="M76 64h62m84 0h32m-32 0c30 0 15-36 49-36m-49 36c30 0 15 36 49 36"/><circle cx="61" cy="64" r="13"/><rect x="138" y="45" width="84" height="38" rx="9"/><circle cx="278" cy="28" r="9"/><circle cx="269" cy="64" r="9"/><circle cx="278" cy="100" r="9"/><text x="180" y="69" text-anchor="middle">PLAN</text></svg></div><div class="project-copy"><p class="kicker label">LLM SYSTEMS</p><h3>ApnaAI</h3><p>A multi-agent assistant that plans a request, routes it to tools, or retrieves relevant context before answering.</p><ul class="tags"><li>LangGraph</li><li>FAISS</li><li>Next.js</li><li>FastAPI</li></ul><div class="project-actions"><a href="https://github.com/thakuranubhav/ApnaAI">Source code</a></div></div></article>
+<article class="project reveal" data-group="ai full"><div class="visual mini news" aria-hidden="true"><span class="viz-label">NEWS SUMMARIZATION</span><svg viewBox="0 0 360 126"><rect x="66" y="20" width="228" height="86" rx="12"/><path d="M84 43h100m-100 15h77m-77 13h88m-88 13h61"/><path class="accent" d="M208 47h65m-65 15h49m-49 15h63"/></svg></div><div class="project-copy"><p class="kicker label">AI PRODUCT</p><h3>QuickRead</h3><p>A Next.js news reader that uses Gemini summaries to make stories easier to scan, with a separate air-quality view.</p><ul class="tags"><li>Next.js</li><li>Gemini</li></ul><div class="project-actions"><a href="https://github.com/thakuranubhav/QuickRead">Source code</a></div></div></article>
+<article class="project reveal" data-group="research ai"><div class="project-copy"><p class="kicker label">RESEARCH IN PROGRESS</p><h3>Efficiency-aware RAG</h3><p>Exploring when a retrieval pipeline can send fewer passages to its reader without losing answer quality, using a cross-encoder and confidence-based retrieval depth.</p><ul class="tags"><li>FAISS</li><li>Reranking</li><li>Dynamic top-k</li></ul><details><summary>Research approach</summary><p>Compare static and dynamic retrieval depth and track answer quality alongside latency. The experiment tests the trade-off rather than assuming that more context is always better.</p></details></div></article>
+<article class="project reveal" data-group="full"><div class="project-copy"><p class="kicker label">FULL-STACK APPLICATION</p><h3>QuickShop</h3><p>A MERN storefront with product search, a shopping cart, simulated checkout, and an admin panel for managing the catalog.</p><ul class="tags"><li>React</li><li>Node.js</li><li>MongoDB</li></ul><div class="project-actions"><a href="https://github.com/thakuranubhav/QuickShop">Source code</a></div></div></article>
+</div></section>
+<section id="about" class="section shell about" aria-labelledby="about-title">
+<div class="reveal"><p class="kicker">ABOUT ME</p><h2 id="about-title">From experiments<br>to usable software.</h2></div>
+<div class="reveal about-copy"><p>I’m Anubhav Kumar Thakur, a computer science student at IIIT Manipur. I’m interested in how models retrieve evidence, combine different kinds of input, and behave once people start using them.</p><p>I’ve also co-led the Coding Club at IIIT Manipur.</p>
+<dl class="stack"><div><dt>AI &amp; ML</dt><dd>Python, PyTorch, Transformers, scikit-learn</dd></div><div><dt>Web &amp; APIs</dt><dd>Next.js, React, FastAPI, Node.js</dd></div><div><dt>Tools</dt><dd>FAISS, Docker, GitHub Actions</dd></div></dl></div>
+</section>
+<section id="education" class="section shell profile-section" aria-labelledby="education-title">
+  <div class="section-heading reveal"><div><h2 id="education-title">Education</h2></div></div>
+  <div class="profile-list reveal">
+    <article class="profile-row">
+      <p class="profile-meta"><time datetime="2023">2023</time> to present</p>
+      <div><h3>B.Tech in Computer Science and Engineering</h3><p class="profile-org">Indian Institute of Information Technology Manipur</p><p>CGPA: 8.4. Selected coursework: data structures, algorithms, artificial intelligence, machine learning, and database management.</p></div>
+    </article>
+  </div>
+</section>
+<section id="experience" class="section shell profile-section" aria-labelledby="experience-title">
+  <div class="section-heading reveal"><div><h2 id="experience-title">Experience</h2></div></div>
+  <div class="profile-list reveal">
+    <article class="profile-row">
+      <p class="profile-meta"><time datetime="2026-05">May 2026</time> to <time datetime="2026-07">July 2026</time></p>
+      <div><h3>Research Intern</h3><p class="profile-org">IIT Indore · Indore, Madhya Pradesh</p>
+      <ul><li>Extended PIFuHD to reconstruct 3D human bodies by combining color and depth inputs in a dual-stream model.</li><li>Built a patient-specific pipeline that estimates body shape and pose from RGB-D point clouds.</li><li>Evaluated reconstruction quality across 542 RGB-D frames.</li></ul></div>
+    </article>
+    <article class="profile-row">
+      <p class="profile-meta">Internship</p>
+      <div><h3>Cybersecurity Intern</h3><p class="profile-org">C-DAC Noida</p><p>Worked on vulnerability assessments and malware protection, and documented findings.</p></div>
+    </article>
+  </div>
+</section>
+<!-- optional-resume-section -->
+
+<section id="contact" class="section shell contact" aria-labelledby="contact-title"><div class="contact-panel reveal"><div><p class="kicker">CONTACT</p><h2 id="contact-title">Let’s talk.</h2><p>Have a research question, a project idea, or a role to share?</p></div><div class="actions"><a class="button primary" href="mailto:thakuranubhav867@gmail.com">Email me</a><a class="button secondary" href="https://github.com/thakuranubhav">GitHub profile</a></div></div></section>
+</main>
+<footer class="shell footer"><span>Anubhav Kumar Thakur</span><a href="#top">Back to top</a></footer>
+</body></html>

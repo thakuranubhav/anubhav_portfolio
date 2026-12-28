@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: anubhavkumarthakur
+    runtime: static
+    buildCommand: node scripts/prepare.mjs
+    staticPublishPath: ./dist
