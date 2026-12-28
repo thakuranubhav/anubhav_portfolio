@@ -1,20 +1,110 @@
 'use strict';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+// Project gallery: filters apply to the list, and the current project is shown by itself.
 const projects=[...document.querySelectorAll('.project')];
 const buttons=[...document.querySelectorAll('[data-filter]')];
 const controls=document.querySelector('.filters');
 const status=document.querySelector('#filter-status');
+const projectPager=document.querySelector('.project-pager');
+const projectPrev=document.querySelector('[data-project-prev]');
+const projectNext=document.querySelector('[data-project-next]');
+const projectPosition=document.querySelector('[data-project-position]');
+let matching=projects.slice(),projectIndex=0;
+function showProject(index){
+  projectIndex=Math.max(0,Math.min(index,matching.length-1));
+  projects.forEach(card=>{card.hidden=card!==matching[projectIndex];if(!card.hidden)card.classList.add('shown');});
+  projectPosition.textContent=(projectIndex+1)+' / '+matching.length;
+  projectPrev.disabled=projectIndex===0;
+  projectNext.disabled=projectIndex===matching.length-1;
+  const title=matching[projectIndex]?.querySelector('h3')?.textContent??'No projects';
+  status.textContent='Project '+(projectIndex+1)+' of '+matching.length+': '+title;
+}
 controls.hidden=false;
-for(const button of buttons) button.addEventListener('click',()=>{
+projectPager.hidden=false;
+for(const button of buttons)button.addEventListener('click',()=>{
   const filter=button.dataset.filter;
-  for(const candidate of buttons) candidate.setAttribute('aria-pressed',String(candidate===button));
-  let shown=0;
-  for(const card of projects){
-    card.hidden=filter!=='all'&&!card.dataset.group.split(' ').includes(filter);
-    if(!card.hidden){shown++;card.classList.add('shown');}
-  }
-  status.textContent=shown+' '+(shown===1?'project':'projects')+' shown.';
+  buttons.forEach(candidate=>candidate.setAttribute('aria-pressed',String(candidate===button)));
+  matching=projects.filter(card=>filter==='all'||card.dataset.group.split(' ').includes(filter));
+  showProject(0);
 });
+projectPrev.addEventListener('click',()=>showProject(projectIndex-1));
+projectNext.addEventListener('click',()=>showProject(projectIndex+1));
+showProject(0);
+
+// Keep exactly one section visible. Links still support direct URLs and browser history.
+const sections=[...document.querySelectorAll('main > section')];
+const ids=sections.map(section=>section.id||'top');
+const sectionLabels={top:'Home',work:'Work',about:'About',education:'Education',experience:'Experience',resume:'Résumé',contact:'Contact'};
+const sectionPager=document.querySelector('.section-pager');
+const sectionPrev=document.querySelector('[data-section-prev]');
+const sectionNext=document.querySelector('[data-section-next]');
+const sectionPosition=document.querySelector('[data-section-position]');
+let activeSection=-1;
+let wheelSum=0,lastWheel=0,blockedUntilQuiet=false;
+function fromHash(){
+  const hash=location.hash.slice(1);
+  if(ids.includes(hash))return ids.indexOf(hash);
+  if(hash==='truthlens')return ids.indexOf('work');
+  return 0;
+}
+function activateSection(index,historyMode='none',focus=false){
+  if(index<0||index>=sections.length||index===activeSection)return false;
+  activeSection=index;
+  sections.forEach((section,i)=>{section.hidden=i!==index;if(i===index)section.querySelectorAll('.reveal:not(.project)').forEach(el=>el.classList.add('shown'));});
+  const id=ids[index];
+  if(historyMode==='push'&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  document.querySelectorAll('.nav a[href^="#"]').forEach(link=>{
+    if(link.hash==='#'+id)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+  sectionPrev.disabled=index===0;
+  sectionNext.disabled=index===sections.length-1;
+  sectionPosition.textContent=sectionLabels[id]+' · '+(index+1)+' / '+sections.length;
+  window.scrollTo({top:0,behavior:'instant'});
+  if(focus){
+    const heading=sections[index].querySelector('h1,h2');
+    if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+  }
+  return true;
+}
+document.body.classList.add('panel-view');
+sectionPager.hidden=false;
+activateSection(fromHash());
+document.addEventListener('click',event=>{
+  const anchor=event.target.closest('a[href^="#"]');
+  if(!anchor||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const id=anchor.hash.slice(1);
+  if(!ids.includes(id))return;
+  event.preventDefault();
+  activateSection(ids.indexOf(id),'push',event.detail===0);
+});
+sectionPrev.addEventListener('click',()=>activateSection(activeSection-1,'push',true));
+sectionNext.addEventListener('click',()=>activateSection(activeSection+1,'push',true));
+const followHash=()=>{if(location.hash!=='#main')activateSection(fromHash());};
+window.addEventListener('popstate',followHash);
+window.addEventListener('hashchange',followHash);
+// At the edge of a section, a deliberate desktop scroll moves to the adjacent section.
+// Content that exceeds the viewport retains normal vertical scrolling.
+window.addEventListener('wheel',event=>{
+  if(event.ctrlKey||Math.abs(event.deltaX)>Math.abs(event.deltaY)||!event.deltaY)return;
+  const now=performance.now();
+  if(now-lastWheel>240){wheelSum=0;blockedUntilQuiet=false;}
+  lastWheel=now;
+  const doc=document.scrollingElement;
+  const direction=event.deltaY>0?1:-1;
+  if(blockedUntilQuiet){event.preventDefault();return;}
+  const atEdge=direction>0?doc.scrollTop+doc.clientHeight>=doc.scrollHeight-3:doc.scrollTop<=2;
+  if(!atEdge){wheelSum=0;return;}
+  const next=activeSection+direction;
+  if(next<0||next>=sections.length)return;
+  const delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?doc.clientHeight:1);
+  wheelSum=Math.sign(wheelSum)===direction?wheelSum+delta:delta;
+  event.preventDefault();
+  if(Math.abs(wheelSum)>=100){
+    blockedUntilQuiet=activateSection(next,'push');
+    wheelSum=0;
+  }
+},{passive:false});
 if('IntersectionObserver' in window&&!reduced.matches){
   document.documentElement.classList.add('motion');
   const observer=new IntersectionObserver(entries=>{
