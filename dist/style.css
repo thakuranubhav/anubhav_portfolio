@@ -113,3 +113,22 @@ body.panel-view{min-height:100vh;min-height:100svh;display:flex;flex-direction:c
   .panel-view .footer .section-pager{order:-1;width:100%;justify-content:space-between}
   .panel-view .about h2{font-size:clamp(2.2rem,8vw,3.5rem)}
 }
+/* On narrow screens put the position label on its own row so controls never overflow. */
+@media(max-width:700px){
+  .panel-view .footer .section-pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}
+  .panel-view .footer [data-section-position]{grid-area:1/1/2/3}
+  .panel-view .footer [data-section-prev]{grid-area:2/1}
+  .panel-view .footer [data-section-next]{grid-area:2/2}
+  .panel-view .project-pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem}
+  .panel-view [data-project-position]{grid-area:1/1/2/3}
+  .panel-view [data-project-prev]{grid-area:2/1}
+  .panel-view [data-project-next]{grid-area:2/2}
+  .panel-view .pager-button{white-space:normal;min-width:0}
+  .panel-view .nav nav{column-gap:.65rem}
+}
+@media(max-width:365px){
+  .panel-view .hero h1{font-size:clamp(3.1rem,13vw,4rem)}
+  .panel-view .about h2{overflow-wrap:anywhere}
+  .profile-row>div,.profile-row h3{min-width:0;overflow-wrap:anywhere}
+  .panel-view .footer-name,.panel-view .footer>a{font-size:.75rem}
+}
