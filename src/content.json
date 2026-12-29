@@ -1,0 +1,439 @@
+{
+  "profile": {
+    "name": "Anubhav Thakur",
+    "fullName": "Anubhav Kumar Thakur",
+    "headline": "AI/ML Engineer | Agentic AI | Building Scalable & Intelligent AI Systems",
+    "intro": "I build systems that make AI useful, from models that read images and text to web apps that put them to work.",
+    "email": "thakuranubhav867@gmail.com",
+    "github": "https://github.com/thakuranubhav",
+    "linkedin": "https://www.linkedin.com/in/anubhav-thakur-b6366b229/",
+    "site": "https://anubhavkumarthakur.onrender.com"
+  },
+  "experience": [
+    {
+      "org": "IIT Indore",
+      "initials": "IIT I",
+      "role": "Research Intern",
+      "time": "May – July 2026",
+      "summary": "Research in RGB-D vision and patient-specific 3D human reconstruction.",
+      "points": [
+        "Extended PIFuHD with a dual-stream architecture using HRNet-W32 and ResNet-18 to fuse RGB and depth features.",
+        "Developed a patient-specific reconstruction pipeline combining CAESAR PCA shape priors, BEHAVE RGB-D point clouds and SMPL-X optimization.",
+        "Evaluated reconstruction across 542 RGB-D frames with Chamfer Distance, ICP RMSE and F-score."
+      ],
+      "tags": [
+        "PyTorch",
+        "Computer Vision",
+        "PIFuHD",
+        "SMPL-X",
+        "RGB-D"
+      ],
+      "metric": "542",
+      "metricLabel": "RGB-D frames evaluated"
+    },
+    {
+      "org": "C-DAC Noida",
+      "initials": "C-DAC",
+      "role": "Cybersecurity Intern",
+      "time": "Internship · Noida",
+      "summary": "Hands-on security assessment, network defense and reporting.",
+      "points": [
+        "Performed vulnerability scanning and penetration testing in assessment environments.",
+        "Explored malware protection and documented findings and mitigation recommendations."
+      ],
+      "tags": [
+        "VAPT",
+        "Network Security",
+        "Linux",
+        "Wireshark",
+        "Nmap"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "TruthLens",
+      "subtitle": "Multimodal fake news detection",
+      "category": [
+        "AI",
+        "Research"
+      ],
+      "visual": "fusion",
+      "summary": "CLIP-based text and image fusion to classify potentially misleading news, with explanations for the model's decisions.",
+      "tags": [
+        "CLIP ViT-B/32",
+        "PyTorch",
+        "Streamlit",
+        "Grad-CAM",
+        "LIME"
+      ],
+      "metric": "92%",
+      "metricLabel": "reported hold-out accuracy",
+      "details": [
+        "Combined headline and image embeddings in an MLP classifier.",
+        "Precomputed features and batched training for ~30× faster training workflow compared with row-wise extraction.",
+        "Applied Grad-CAM and LIME to surface image regions and text cues influencing predictions."
+      ],
+      "links": [
+        [
+          "Source code",
+          "https://github.com/thakuranubhav/TruthLens-Multimodal-Fake-News-Detection"
+        ],
+        [
+          "Model weights",
+          "https://huggingface.co/anubhav867/truthlens-fake-news-model"
+        ]
+      ]
+    },
+    {
+      "title": "Efficiency-Aware RAG",
+      "subtitle": "Research · retrieval optimization",
+      "category": [
+        "AI",
+        "Research"
+      ],
+      "visual": "retrieval",
+      "summary": "Data-driven dynamic top-k retrieval using hybrid search, reranking and sentence-level evidence selection.",
+      "tags": [
+        "FAISS",
+        "BM25",
+        "BGE",
+        "Reranking",
+        "Llama"
+      ],
+      "metric": "0.903",
+      "metricLabel": "reported SQuAD validation F1",
+      "details": [
+        "Selects 3, 5 or 10 passages according to confidence rather than a fixed retrieval depth.",
+        "Combines semantic and lexical retrieval with reciprocal rank fusion and a cross-encoder.",
+        "Reported validation F1 improved from 0.74 to 0.903 versus a static top-k baseline; experiments are research work."
+      ],
+      "links": []
+    },
+    {
+      "title": "ApnaAI",
+      "subtitle": "Multi-agent LLM system",
+      "category": [
+        "AI",
+        "Full-stack"
+      ],
+      "visual": "agents",
+      "summary": "A planner–executor system that coordinates tools, retrieval and multi-step reasoning.",
+      "tags": [
+        "LangGraph",
+        "FastAPI",
+        "Next.js",
+        "FAISS"
+      ],
+      "details": [
+        "Uses a planner to decompose requests and route to tools or retrieved evidence.",
+        "Integrates stock data, search, calculations and contextual retrieval.",
+        "Built an end-to-end web interface and backend."
+      ],
+      "links": [
+        [
+          "Source code",
+          "https://github.com/thakuranubhav/ApnaAI"
+        ],
+        [
+          "Live demo",
+          "https://apna-ai-lake.vercel.app"
+        ]
+      ]
+    },
+    {
+      "title": "NeuroAuth-VR",
+      "subtitle": "EEG-based biometric research prototype",
+      "category": [
+        "AI",
+        "Research"
+      ],
+      "visual": "eeg",
+      "summary": "Explores continuous biometric authentication in VR from EEG signals, with a lab-simulation workflow.",
+      "tags": [
+        "EEG",
+        "Signal Processing",
+        "Transformers",
+        "ESP8266"
+      ],
+      "details": [
+        "Designed a signal-acquisition and preprocessing pipeline for EEG-based user profiling.",
+        "Explored feature extraction and CNN/Transformer models; prototyped a laboratory signal generator and microcontroller workflow.",
+        "Research concept and simulation; biometric accuracy and real-world deployment are not claimed."
+      ],
+      "links": []
+    },
+    {
+      "title": "English ↔ Maithili",
+      "subtitle": "Multilingual speech translation",
+      "category": [
+        "AI"
+      ],
+      "visual": "speech",
+      "summary": "A real-time speech-to-text, translation and speech synthesis pipeline bridging English and Maithili.",
+      "tags": [
+        "Whisper",
+        "NLLB-200",
+        "gTTS",
+        "Streamlit"
+      ],
+      "metric": "0.125",
+      "metricLabel": "reported WER",
+      "details": [
+        "Combines Whisper ASR, NLLB-200 translation and synthesized speech.",
+        "Reported WER 0.125 and translation BLEU approximately 24.85 in prior experiments.",
+        "Related machine-translation repository linked below; no unverified live demo."
+      ],
+      "links": [
+        [
+          "Translation repository",
+          "https://github.com/thakuranubhav/English_to_maithili_machine_translation"
+        ]
+      ]
+    },
+    {
+      "title": "MCP Server",
+      "subtitle": "Cloud deployment and service engineering",
+      "category": [
+        "Cloud"
+      ],
+      "visual": "cloud",
+      "summary": "Containerized a Model Context Protocol server and explored cloud deployment, networking and throughput.",
+      "tags": [
+        "MCP",
+        "Python",
+        "Docker",
+        "AWS",
+        "Linux"
+      ],
+      "details": [
+        "Worked with container images, TCP connectivity, service configuration and deployment.",
+        "Performed stress testing and investigated reliability, latency and scaling considerations.",
+        "No benchmark throughput claim or public endpoint is listed."
+      ],
+      "links": [
+        [
+          "Container image",
+          "https://hub.docker.com/r/anubthakur/mcp-server"
+        ]
+      ]
+    },
+    {
+      "title": "QuickRead",
+      "subtitle": "AI-powered news application",
+      "category": [
+        "AI",
+        "Full-stack"
+      ],
+      "visual": "news",
+      "summary": "A news experience with AI-generated summaries, editorial content and air-quality updates.",
+      "tags": [
+        "Next.js",
+        "React",
+        "Gemini",
+        "News API"
+      ],
+      "details": [
+        "Connected news APIs to a summarized reading experience.",
+        "Added a separate air-quality view and responsive interface."
+      ],
+      "links": [
+        [
+          "Source code",
+          "https://github.com/thakuranubhav/QuickRead"
+        ]
+      ]
+    },
+    {
+      "title": "QuickShop",
+      "subtitle": "Full-stack e-commerce",
+      "category": [
+        "Full-stack"
+      ],
+      "visual": "shop",
+      "summary": "MERN storefront with product browsing, cart and an authenticated admin dashboard.",
+      "tags": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js"
+      ],
+      "details": [
+        "Implemented JWT-backed user and admin workflows.",
+        "Built product catalogue management and a simulated checkout."
+      ],
+      "links": [
+        [
+          "Source code",
+          "https://github.com/thakuranubhav/QuickShop"
+        ]
+      ]
+    },
+    {
+      "title": "Car Price Prediction API",
+      "subtitle": "ML inference and DevOps",
+      "category": [
+        "AI",
+        "Cloud"
+      ],
+      "visual": "api",
+      "summary": "Production-oriented machine learning inference API with caching, monitoring and automated deployment.",
+      "tags": [
+        "FastAPI",
+        "Docker",
+        "AWS",
+        "Redis",
+        "GitHub Actions"
+      ],
+      "details": [
+        "Built a random forest inference pipeline with preprocessing and Redis caching.",
+        "Secured the API with authentication and API keys; implemented logging and Prometheus monitoring.",
+        "Automated CI/CD using GitHub Actions, ECR and EC2 with OIDC."
+      ],
+      "links": [
+        [
+          "Source code",
+          "https://github.com/thakuranubhav/car_price_predictor"
+        ]
+      ]
+    }
+  ],
+  "skills": [
+    [
+      "Programming languages",
+      [
+        "Python",
+        "C",
+        "C++",
+        "JavaScript",
+        "SQL",
+        "HTML"
+      ]
+    ],
+    [
+      "AI & machine learning",
+      [
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "NumPy",
+        "Pandas",
+        "Computer Vision"
+      ]
+    ],
+    [
+      "Generative AI & LLMs",
+      [
+        "Hugging Face",
+        "LangChain",
+        "LangGraph",
+        "RAG",
+        "FAISS",
+        "Whisper",
+        "Transformers"
+      ]
+    ],
+    [
+      "Frontend",
+      [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Framer Motion"
+      ]
+    ],
+    [
+      "Backend",
+      [
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "MCP"
+      ]
+    ],
+    [
+      "Databases",
+      [
+        "MongoDB",
+        "SQLite",
+        "MySQL",
+        "Redis"
+      ]
+    ],
+    [
+      "Cloud & DevOps",
+      [
+        "AWS EC2",
+        "AWS ECR",
+        "Docker",
+        "Docker Compose",
+        "Kubernetes",
+        "Linux"
+      ]
+    ],
+    [
+      "MLOps",
+      [
+        "MLflow",
+        "CI/CD",
+        "GitHub Actions",
+        "Prometheus",
+        "Grafana"
+      ]
+    ],
+    [
+      "Developer tools",
+      [
+        "Git",
+        "GitHub",
+        "Postman",
+        "Kaggle",
+        "Google Colab"
+      ]
+    ]
+  ],
+  "achievements": [
+    [
+      "SIH finalist",
+      "Smart India Hackathon",
+      "Hackathon participation and problem-solving."
+    ],
+    [
+      "PM YASASVI",
+      "Scholarship",
+      "Academic scholarship recipient."
+    ],
+    [
+      "500+",
+      "Coding problems solved",
+      "Data structures and algorithms practice."
+    ],
+    [
+      "Co-lead",
+      "Coding Club",
+      "IIIT Manipur coding community."
+    ],
+    [
+      "Member",
+      "Google Developer Club",
+      "IIIT Manipur student developer community."
+    ],
+    [
+      "Campus ambassador",
+      "IIT Bombay & IIT BHU",
+      "E-Cell IIT Bombay and CodeFest IIT BHU outreach."
+    ],
+    [
+      "District rank 1",
+      "Academic achievement",
+      "Class 10 and Class 12, as reported in profile."
+    ],
+    [
+      "AHOUBA 2024",
+      "Technical festival",
+      "Organized technical events with the student team."
+    ]
+  ]
+}

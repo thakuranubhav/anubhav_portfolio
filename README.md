@@ -1,15 +1,25 @@
-# Anubhav Kumar Thakur — portfolio
+# Anubhav Kumar Thakur | Portfolio
 
-Static HTML, CSS, JavaScript, and an SVG monogram. No backend, secrets, or dependencies.
+## Architecture
+A dependency-free static portfolio. Independent semantic HTML sections have natural scrolling. Data is in `src/content.json`, visual diagrams in `src/visuals.mjs`, layout in `src/render.mjs`, interaction in `src/app.js`, and styles in `src/style.css`. The Node build emits the static website into `dist`. The hero animation only types once; the site respects reduced motion.
 
-## Deploy on Render
+## Run and deploy
+```sh
+node scripts/prepare.mjs
+python3 -m http.server 4173 --directory dist
+```
+Render Static Site: branch `render-portfolio`, build command `node scripts/prepare.mjs`, publish directory `dist`. Use the existing service. `SKIP_INSTALL_DEPS=true` is supported. Auto-deploy may require an authorized Git provider connection; if not triggered automatically, deploy latest commit in Render.
 
-Connect this repository to a new Render Static Site. Set **Name** to `anubhavkumarthakur`, **Build Command** to `node scripts/prepare.mjs`, and **Publish Directory** to `dist`. Render assigns the actual public URL. You may also use the included `render.yaml` as a Blueprint.
+## Résumé publishing (GitHub administrator)
+The site does not accept public file uploads and has no runtime write endpoint. Administrators with GitHub repository write access authenticate with GitHub and publish a PDF in the deployed branch. This is persistent version-controlled storage, without new databases or paid infrastructure.
+1. In the repo, select `render-portfolio` → `dist`.
+2. Upload or replace `Anubhav-Kumar-Thakur-Resume.pdf` (PDF, max 5 MiB). The build checks regular-file status, size, PDF signature and EOF marker. An invalid file fails the new build and the previous deployment remains live. A valid PDF enables the hero/Resume download and view links. Only publish a PDF you are comfortable being public.
+3. Commit. Open the existing Render service and trigger a deploy if autodeploy is not connected. To remove, delete the file and deploy again.
+The repository is public, so a committed PDF may be publicly accessible immediately in GitHub, including its history. Do not commit private information. If irreversible history removal is needed, coordinate a separate remediation.
 
-## Add a résumé later
+## Contact
+The native validated form posts to FormSubmit, which handles verification, spam protection and email delivery. Recipient verification is a prerequisite; no local fake success response. Use the direct email link if submission is unavailable.
 
-1. Review the PDF for details you don't want to publish.
-2. In GitHub, open the `dist` folder and use **Add file → Upload files** to upload it as `Anubhav-Kumar-Thakur-Resume.pdf`.
-3. Commit the change to the deployed branch. The next Render build adds the résumé section and download link automatically.
+## Assets
+The abstract neural graph and project architecture visuals are original vector illustrations. Organization emblems are from their official websites: [IIT Indore](https://www.iiti.ac.in/images/logo.png), [C-DAC](https://www.cdac.in/img/cdac-logo-sm.png), and [IIIT Manipur](https://www.iiitmanipur.ac.in/img/iiitm-logo.png). Technology brand icons are from Simple Icons and remain subject to applicable brand guidelines.
 
-Deleting that PDF in a later commit removes the section on the next deploy. A deployed PDF is public and anyone who downloads it can keep a copy. The initial commit includes no résumé PDF.
