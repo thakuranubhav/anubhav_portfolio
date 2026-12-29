@@ -101,12 +101,10 @@
         "Reranking",
         "Llama"
       ],
-      "metric": "0.903",
-      "metricLabel": "reported SQuAD validation F1",
       "details": [
         "Selects 3, 5 or 10 passages according to confidence rather than a fixed retrieval depth.",
         "Combines semantic and lexical retrieval with reciprocal rank fusion and a cross-encoder.",
-        "Reported validation F1 improved from 0.74 to 0.903 versus a static top-k baseline; experiments are research work."
+        "Compared dynamic retrieval depth with a static top-k baseline; evaluation is ongoing, and a reproducible result is not published here."
       ],
       "links": []
     },
@@ -277,7 +275,7 @@
         "Cloud"
       ],
       "visual": "api",
-      "summary": "Production-oriented machine learning inference API with caching, monitoring and automated deployment.",
+      "summary": "Machine learning inference API prototype with caching, monitoring and automated deployment workflows.",
       "tags": [
         "FastAPI",
         "Docker",
@@ -287,7 +285,7 @@
       ],
       "details": [
         "Built a random forest inference pipeline with preprocessing and Redis caching.",
-        "Secured the API with authentication and API keys; implemented logging and Prometheus monitoring.",
+        "Implemented JWT-based authentication, request logging and Prometheus monitoring; authentication and configuration hardening remain future work.",
         "Automated CI/CD using GitHub Actions, ECR and EC2 with OIDC."
       ],
       "links": [
